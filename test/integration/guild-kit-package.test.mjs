@@ -260,7 +260,7 @@ test('bundle identity and module list must agree with the pinned record', () => 
 }));
 
 test('pinned catalog excludes unknown IDs, external download URLs, duplicate records and unbounded module data', () => {
-  const catalog = loadCatalog(); assert.equal(catalog.builds.length, 5);
+  const catalog = loadCatalog(); assert.equal(catalog.builds.length, 6);
   for (const mutate of [value => value.builds[0].slug = 'third-party', value => value.builds[0].archive.url = 'https://example.com/payload.zip',
     value => value.builds[1] = value.builds[0], value => value.builds[0].modules.push('skill/../../outside'), value => value.builds[0].environment = { TOKEN: 'x' }]) {
     const changed = structuredClone(catalog); mutate(changed); assert.throws(() => validateCatalog(changed), /GUILD_KIT_INVALID/);

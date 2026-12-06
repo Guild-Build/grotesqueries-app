@@ -92,7 +92,7 @@ export interface Bootstrap {
   limits: EffectiveLimits;
 }
 
-export const GUILD_BUILD_SLUGS = ['lean-start', 'measured-delivery', 'measured-writing-desk', 'evidence-first-review', 'trial-runner'] as const;
+export const GUILD_BUILD_SLUGS = ['lean-start', 'measured-delivery', 'measured-writing-desk', 'evidence-first-review', 'trial-runner', 'long-running-seat'] as const;
 /** Read-only kit information. It carries no commands, credentials or machine paths. */
 export interface GuildBuildSummary {
   slug: string; name: string; version: string; target: 'claude-code'; modules: string[];

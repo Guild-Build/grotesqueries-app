@@ -66,9 +66,9 @@ workspace; **Take control** is still required for input. No provider credentials
 account access or model credits are included. Codex remains a separate CLI profile;
 these Claude plugins are not presented as complete Codex builds.
 
-Hook builds require Bash and Git. Evidence First Review also requires a JSON
-parser (`jq`, `python3` or `node`) on the profile's PATH; Linux can use its verified
-bundled Node. Missing prerequisites disable only the preset profile. Third-party
+Hook builds require Bash and Git. Evidence-First Review and Long-Running Seat also
+require a JSON parser (`jq`, `python3` or `node`) on the profile's PATH. Linux can
+use its verified bundled Node. Missing prerequisites disable only the preset profile. Third-party
 tools and upcoming catalog entries remain links, not silently installed software.
 Mac binaries and signing remain deferred; Mac source builds remain available.
 See [kit format and qualification](docs/guild-build-kits.md).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": "727f804db5dbd46d07186132a512a425cbda94ea",
+  "catalogRevision": "39eba1347c333a8863096c5bf31b9451b3aa04ca",
   "builds": [
     {
       "slug": "lean-start",
@@ -284,6 +284,77 @@
         {
           "path": "skills/write-eval-case/SKILL.md",
           "sha256": "480f677251452b5c0385fc27083f4cc0d317418681510e511c42a130ad2a2eae",
+          "mode": 420
+        }
+      ]
+    },
+    {
+      "slug": "long-running-seat",
+      "name": "Long-Running Seat",
+      "version": "0.1.0",
+      "target": "claude-code",
+      "modules": [
+        "playbook/lean-start-playbook",
+        "skill/context-budget",
+        "skill/handoff-note",
+        "agent/errand-seat",
+        "hook/one-reviewed-door"
+      ],
+      "requiresBash": true,
+      "archive": {
+        "url": "https://buildguild.gg/dl/long-running-seat-0.1.0.zip",
+        "sha256": "89ff89a5088a9e7b2ced04c5186f35f9d5324278847a97030c3b9965bb87a344",
+        "bytes": 7029
+      },
+      "files": [
+        {
+          "path": ".claude-plugin/plugin.json",
+          "sha256": "5a3c74b829cbd9945c5ec4c956b1fc1a8a3cf0301d97f5ad9b64f1d463367f6e",
+          "mode": 420
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "3efda37b6af8938515fce3a496354a63a45f511c0fa05ae09ca3a94477529c24",
+          "mode": 420
+        },
+        {
+          "path": "README.md",
+          "sha256": "5e06c7955719bc5a9bd489c3bf4641f064b1cc023ab0171922796c6a3f571ad6",
+          "mode": 420
+        },
+        {
+          "path": "agents/errand-seat.md",
+          "sha256": "ac536c5d517fcc9cf4c2d05b5758ce3b5a6cc5b9027c1069ae4e41e61d2753a1",
+          "mode": 420
+        },
+        {
+          "path": "buildguild.json",
+          "sha256": "fc3b3bcd81e78169ff18c2f4a2644ff1e016cb9f749d8463bb59e2c418625ab7",
+          "mode": 420
+        },
+        {
+          "path": "hooks/hooks.json",
+          "sha256": "4bb480dd31347d5fdcd2fa7cef4304974dc49d557adf2bd89b876844df62deb3",
+          "mode": 420
+        },
+        {
+          "path": "playbooks/lean-start.md",
+          "sha256": "effd0206534c3eaa8266dd933747ca0b902197998e151d9f6836d5e80b18669a",
+          "mode": 420
+        },
+        {
+          "path": "scripts/one-reviewed-door.sh",
+          "sha256": "4ae4b572639ea13d9d84b6117d2a12a877e3c206374d12cbf410b6e6a64f3b75",
+          "mode": 493
+        },
+        {
+          "path": "skills/context-budget/SKILL.md",
+          "sha256": "af228b238a3cc591973cddc8c0ca9c52de725f90ce4e6d8cfde961af5decfcae",
+          "mode": 420
+        },
+        {
+          "path": "skills/handoff-note/SKILL.md",
+          "sha256": "6d7c61f9d396bd48af7c50ef9c40af2afc0ce3373ea03ef5ad659774bf07b538",
           "mode": 420
         }
       ]
