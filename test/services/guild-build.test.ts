@@ -90,15 +90,18 @@ test('missing CLI or Bash leaves ordinary profiles intact and exposes requiremen
     process.platform === 'win32' ? { CLAUDE_CODE_GIT_BASH_PATH: bash, PATH: path.dirname(bash) + path.delimiter + f.tools } : {});
 });
 
-test('the review guard requires an available JSON parser as well as Bash and Git', () => {
-  const f = fixture('evidence-first-review', ['hook/merge-guard']);
-  for (const tool of ['claude', 'bash', 'git']) f.tool(tool);
-  const missing = loadGuildBuild(f.root, f.config(), { PATH: f.tools });
-  assert.equal(missing.state?.profileId, null);
-  assert.ok(missing.state?.prerequisites.some(item => item.includes('JSON input')));
-  f.tool('node');
-  assert.ok(loadGuildBuild(f.root, f.config(), { PATH: f.tools }).state?.profileId);
-});
+for (const [slug, hook] of [['evidence-first-review', 'hook/merge-guard'], ['long-running-seat', 'hook/one-reviewed-door']]) {
+  test(`${slug} requires an available JSON parser as well as Bash and Git`, () => {
+    const f = fixture(slug, [hook]);
+    for (const tool of ['claude', 'bash', 'git']) f.tool(tool);
+    const missing = loadGuildBuild(f.root, f.config(), { PATH: f.tools });
+    assert.equal(missing.state?.profileId, null);
+    assert.ok(missing.state?.prerequisites.some(item => item.includes('JSON input')));
+    f.tool('node');
+    const ready = loadGuildBuild(f.root, f.config(), { PATH: f.tools });
+    assert.equal(decodeGuildBuild({ guildBuild: ready.state }).guildBuild?.profileId, `guild-${slug}`);
+  });
+}
 
 test('a Linux review kit can use its checksum-verified bundled Node without an external parser', { skip: process.platform !== 'linux' }, () => {
   const f = fixture('evidence-first-review', ['hook/merge-guard']);

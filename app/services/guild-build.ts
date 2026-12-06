@@ -148,7 +148,7 @@ export function loadGuildBuild(root: string, config: Config, inherited: NodeJS.P
       environment.PATH = path.dirname(bash) + path.delimiter + (pathKey ? inherited[pathKey] ?? '' : '');
     }
   }
-  if (build.slug === 'evidence-first-review') {
+  if (build.slug === 'evidence-first-review' || build.slug === 'long-running-seat') {
     let parser = ['jq', 'python3', 'node'].some(name => {
       try { resolveExecutable(name, inherited); return true; } catch { return false; }
     });
@@ -160,9 +160,9 @@ export function loadGuildBuild(root: string, config: Config, inherited: NodeJS.P
         if (typeof metadata.nodeBinarySha256 === 'string' && hash.test(metadata.nodeBinarySha256) && digest === metadata.nodeBinarySha256) {
           environment.PATH = path.dirname(node) + path.delimiter + (inherited.PATH ?? ''); parser = true;
         }
-      } catch { /* A missing or changed bundled parser never enables the merge guard. */ }
+      } catch { /* A missing or changed bundled parser never enables the guard. */ }
     }
-    if (!parser) prerequisites.push('The merge guard needs jq, python3 or Node on PATH to parse its JSON input.');
+    if (!parser) prerequisites.push('The guard needs jq, python3 or Node on PATH to parse its JSON input.');
   }
   const profileId = `guild-${build.slug}`;
   const workspace = assertManagedPath(root, path.join(root, 'workspaces', profileId));

@@ -200,16 +200,28 @@ export function checkBuildHooks(build, bundle, workspace, environment) {
     fs.unlinkSync(dirty);
     return { required: true, bashVersion, gitVersion, checks: ['clean-worktree-allowed', 'dirty-worktree-advisory'] };
   }
+  if (!['evidence-first-review', 'long-running-seat'].includes(build.slug)) fail('unknown hook-bearing build');
+  const parser = run(bash, ['--noprofile', '--norc', '-c', 'for tool in jq python3 node; do if command -v "$tool" >/dev/null 2>&1; then printf "%s" "$tool"; break; fi; done'], options, 'JSON parser prerequisite').trim();
+  if (!['jq', 'python3', 'node'].includes(parser)) fail('JSON parser prerequisite missing');
   if (build.slug === 'evidence-first-review') {
     const script = path.join(bundle, 'scripts/merge-guard.sh');
-    const parser = run(bash, ['--noprofile', '--norc', '-c', 'for tool in jq python3 node; do if command -v "$tool" >/dev/null 2>&1; then printf "%s" "$tool"; break; fi; done'], options, 'JSON parser prerequisite').trim();
-    if (!['jq', 'python3', 'node'].includes(parser)) fail('JSON parser prerequisite missing');
     run(bash, [script], { ...options, input: JSON.stringify({ tool_input: { command: 'git status' } }) }, 'ordinary command hook');
     run(bash, [script], { ...options, input: JSON.stringify({ tool_input: { command: 'git push --force' } }) }, 'force push hook', 2);
     run(bash, [script], { ...options, input: JSON.stringify({ tool_input: { command: 'gh pr merge 1' } }) }, 'author merge hook', 2);
     return { required: true, bashVersion, gitVersion, jsonParser: parser, checks: ['ordinary-command-allowed', 'force-push-blocked', 'author-merge-blocked'] };
   }
-  fail('unknown hook-bearing build');
+  const script = path.join(bundle, 'scripts/one-reviewed-door.sh');
+  const probe = command => run(bash, [script], { ...options,
+    input: JSON.stringify({ cwd: workspace, tool_input: { command } }) }, 'reviewed door hook');
+  const direct = 'release-tool publish', door = direct + ' --reviewed';
+  assert.equal(probe(direct), '');
+  fs.writeFileSync(path.join(workspace, '.reviewed-door'), `door ${door}\nmatch ${direct}\n`, { flag: 'wx' });
+  assert.equal(probe(door), '');
+  const { hookSpecificOutput } = JSON.parse(probe(direct));
+  assert.equal(hookSpecificOutput.hookEventName, 'PreToolUse');
+  assert.equal(hookSpecificOutput.permissionDecision, 'ask');
+  return { required: true, bashVersion, gitVersion, jsonParser: parser,
+    checks: ['no-policy-allowed', 'reviewed-door-allowed', 'unreviewed-command-asks'] };
 }
 
 /** Complete owned host cleanup while retaining evidence from every failed qualification. */

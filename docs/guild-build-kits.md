@@ -8,9 +8,10 @@ The supported bundle catalog is `config/guild-builds.json`. It pins the public
 Build repository revision, bundle version, download URL, byte count and SHA-256,
 plus each bundle file's path, SHA-256 and permission mode. These file pins let
 the final consumer check extracted contents without recompressing the source ZIP.
-The five published choices are Lean Start, Measured Delivery, Measured Writing
-Desk, Evidence-First Review and Trial Runner. They target Claude Code. The trial
-baseline, unreleased tools and third-party tools are not kit payload choices.
+The six published choices are Lean Start, Measured Delivery, Measured Writing
+Desk, Evidence-First Review, Trial Runner and Long-Running Seat. They target
+Claude Code. The trial baseline, unreleased tools and third-party tools are not
+kit payload choices.
 
 Each kit additionally contains:
 
@@ -28,9 +29,9 @@ project path or arbitrary URL. The application constructs its launch profile
 from the installed CLI and the selected bundle. CLI installation and sign-in
 remain separate. Setup does not start a session; choose **Start session**, then
 **Take control** in the browser. Hook-bearing builds also require Bash and Git,
-including Git Bash on Windows. Evidence-First Review additionally needs a JSON
-parser: jq, Python 3 or Node on the child PATH. The Linux profile can use its
-verified bundled Node. Existing operator and project files must be preserved.
+including Git Bash on Windows. Evidence-First Review and Long-Running Seat also
+require a JSON parser (jq, Python 3 or Node) on the child PATH. The Linux profile
+can use its verified bundled Node. Existing operator and project files must be preserved.
 
 ## Assemble a candidate
 
@@ -100,9 +101,11 @@ It then invokes the real Claude CLI's strict plugin validation and session-only
 plugin list; it creates no model session. Only the selected plugin match and CLI
 version enter the report. An isolated Claude configuration and empty Git config
 and template keep unrelated settings and credentials out of the test. Actual
-hook execution verifies the clean/dirty-worktree advisory or ordinary-command
-allow plus force-push/author-merge blocks as applicable. No force push or merge is
-performed: these are JSON command fixtures passed to the guard script.
+hook execution checks the clean/dirty-worktree advisory for Measured Delivery and
+the ordinary-command allow and force-push/author-merge blocks for Evidence-First
+Review. Long-Running Seat allows commands without a policy, allows the configured
+reviewed command and asks for confirmation on a matching unreviewed command.
+The guard checks pass commands as JSON input without executing them.
 
 A successful `.qualification.json` binds the final archive SHA-256, baseline
 archive SHA-256, source/catalog revisions, selected build, actual OS/CPU/runtime,

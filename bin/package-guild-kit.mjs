@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { ARCHIVE_LIMITS, portableName, readZip, readTarGzip, writeZip, writeTarGzip } from './guild-kit-archive.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const IDS = ['lean-start', 'measured-delivery', 'measured-writing-desk', 'evidence-first-review', 'trial-runner'];
+const IDS = ['lean-start', 'measured-delivery', 'measured-writing-desk', 'evidence-first-review', 'trial-runner', 'long-running-seat'];
 const HEX = /^[a-f0-9]{64}$/, REVISION = /^[a-f0-9]{40}$/, VERSION = /^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/;
 export const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const fail = message => { throw new Error('GUILD_KIT_INVALID: ' + message); };
@@ -198,7 +198,7 @@ export async function packageGuildKit({ runtimeArchive, buildSlug, bundleArchive
     'This archive includes the unchanged Grotesqueries runtime and the complete selected Guild build.',
     'The Guild build targets Claude Code. Install and authenticate your own Claude Code CLI separately.',
     ...(build.requiresBash ? ['This build includes hooks. Install Bash and Git (Git for Windows on Windows) before using this build.'] : []),
-    ...(build.slug === 'evidence-first-review' ? ['The merge guard also needs jq, Python 3 or Node on its PATH. Linux can use the verified bundled Node.'] : []),
+    ...(['evidence-first-review', 'long-running-seat'].includes(build.slug) ? ['The guard also needs jq, Python 3 or Node on its PATH. Linux can use the verified bundled Node.'] : []),
     runtime.metadata.platform === 'win32' ? 'In PowerShell, run .\\grotesqueries.exe --setup, then .\\grotesqueries.exe.' : 'Run ./grotesqueries --setup, then ./grotesqueries.',
     'Open the printed loopback URL. Review the selected build and prerequisites in the Guild Build panel.',
     'Choose its profile, select Start session, then Take control. Setup never starts a CLI or signs in for you.',
